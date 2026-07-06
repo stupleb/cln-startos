@@ -15,8 +15,9 @@ export const current = VersionInfo.of({
   migrations: {
     up: async ({ effects }) => {
       // Remove the legacy StartOS-issued gRPC certs (older versions wrote certs
-      // for c-lightning.startos here) so cln-grpc regenerates its native "cln"
-      // certs, which is the TLS identity gRPC clients like Alby Hub expect.
+      // for the deprecated overlay-DNS hostname here) so cln-grpc regenerates
+      // its native "cln" certs, which is the TLS identity gRPC clients like
+      // Alby Hub expect.
       const grpcCertDir = '/media/startos/volumes/main/bitcoin'
       await Promise.all(
         [
